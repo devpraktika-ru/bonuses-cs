@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Bonuses.Core.Tests/Bonuses.Core.Tests.csproj" />
+  <Project Path="Bonuses.Core/Bonuses.Core.csproj" />
+</Solution>
