@@ -21,7 +21,7 @@ public class CalculateShould
 
         Assert.Equal(
             new [] {
-                new Bonus((Month)12, (Year)2026, (Amount)3333.33m),
+                new Bonus(12, 2026, 3333.33m),
             },
             actual
         );
@@ -36,7 +36,7 @@ public class CalculateShould
 
         Assert.Equal(
             new [] {
-                new Bonus((Month)12, (Year)2026, (Amount)4166.67m),
+                new Bonus(12, 2026, 4166.67m),
             },
             actual
         );
@@ -51,8 +51,8 @@ public class CalculateShould
 
         Assert.Equal(
             new [] {
-                new Bonus((Month)11, (Year)2026, (Amount)3333.33m),
-                new Bonus((Month)12, (Year)2026, (Amount)3333.34m),
+                new Bonus(11, 2026, 3333.33m),
+                new Bonus(12, 2026, 3333.34m),
             },
             actual
         );
@@ -65,15 +65,15 @@ public class GradeToAmountShould {
     {
         var calculator = new BonusCalculator();
 
-        Assert.Equal((Amount)40000m, calculator.GradeToAmount((Grade)1));
-        Assert.Equal((Amount)40000m, calculator.GradeToAmount((Grade)2));
-        Assert.Equal((Amount)40000m, calculator.GradeToAmount((Grade)3));
-        Assert.Equal((Amount)40000m, calculator.GradeToAmount((Grade)4));
-        Assert.Equal((Amount)50000m, calculator.GradeToAmount((Grade)5));
-        Assert.Equal((Amount)50000m, calculator.GradeToAmount((Grade)6));
-        Assert.Equal((Amount)50000m, calculator.GradeToAmount((Grade)7));
-        Assert.Equal((Amount)50000m, calculator.GradeToAmount((Grade)8));
-        Assert.Equal((Amount)70000m, calculator.GradeToAmount((Grade)9));
-        Assert.Equal((Amount)70000m, calculator.GradeToAmount((Grade)10));
+        Assert.Equal(40000m, calculator.GradeToAmount((Grade)1));
+        Assert.Equal(40000m, calculator.GradeToAmount((Grade)2));
+        Assert.Equal(40000m, calculator.GradeToAmount((Grade)3));
+        Assert.Equal(40000m, calculator.GradeToAmount((Grade)4));
+        Assert.Equal(50000m, calculator.GradeToAmount((Grade)5));
+        Assert.Equal(50000m, calculator.GradeToAmount((Grade)6));
+        Assert.Equal(50000m, calculator.GradeToAmount((Grade)7));
+        Assert.Equal(50000m, calculator.GradeToAmount((Grade)8));
+        Assert.Equal(70000m, calculator.GradeToAmount((Grade)9));
+        Assert.Equal(70000m, calculator.GradeToAmount((Grade)10));
     }
 }
