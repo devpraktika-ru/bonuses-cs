@@ -57,6 +57,21 @@ public class CalculateShould
             actual
         );
     }
+
+    [Fact]
+    public void ReturnSingleItem_WhenGrade2And15Nov()
+    {
+        var calculator = new BonusCalculator();
+        
+        var actual = calculator.Calculate(new Grade(2), new DateOnly(2026, 11, 15));
+
+        Assert.Equal(
+            new [] {
+                new Bonus(12, 2026, 3333.33m),
+            },
+            actual
+        );
+    }
 }
 
 public class GradeToAmountShould {
