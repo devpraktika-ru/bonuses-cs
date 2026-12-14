@@ -108,7 +108,7 @@ public class CalculateShould
   public void ReturnEmptyArray_When15Dec()
   {
     var bonusCalculator = new BonusCalculator();
-        
+
     var actual = bonusCalculator.Calculate(new Grade(2), new DateOnly(2026, 12, 15));
 
     Assert.Empty(actual);
@@ -136,7 +136,7 @@ public Bonus[] Calculate(Grade grade, DateOnly date)
 public void ReturnSingleItem_WhenGrade2And14Dec()
 {
   var bonusCalculator = new BonusCalculator();
-    
+
   var actual = bonusCalculator.Calculate(new Grade(2), new DateOnly(2026, 12, 14));
 
   Assert.Equal(
@@ -170,7 +170,7 @@ return new[] {
 public void ReturnSingleItem_WhenGrade5And14Dec()
 {
   var bonusCalculator = new BonusCalculator();
-    
+
   var actual = bonusCalculator.Calculate(new Grade(5), new DateOnly(2026, 12, 14));
 
   Assert.Equal(
@@ -217,8 +217,8 @@ public class GradeToAmountShould
     Assert.Equal(50000m, calculator.GradeToAmount((Grade)6));
     Assert.Equal(50000m, calculator.GradeToAmount((Grade)7));
     Assert.Equal(50000m, calculator.GradeToAmount((Grade)8));
-//    Assert.Equal(70000m, calculator.GradeToAmount((Grade)9));
-//    Assert.Equal(70000m, calculator.GradeToAmount((Grade)10));
+    // Assert.Equal(70000m, calculator.GradeToAmount((Grade)9));
+    // Assert.Equal(70000m, calculator.GradeToAmount((Grade)10));
   }
 }
 ```
@@ -231,7 +231,7 @@ internal decimal GradeToAmount(Grade grade)
 {
   if ((int)grade < 5)
     return 40000m;
-    
+
   return 50000m;
 }
 ```
@@ -249,7 +249,7 @@ internal decimal GradeToAmount(Grade grade)
 
   if ((int)grade < 9)
     return 50000m;
-    
+
   return 70000m;
 }
 ```
@@ -279,7 +279,7 @@ public Bonus[] Calculate(Grade grade, DateOnly date)
 public void ReturnTwoItems_WhenGrade2And14Nov()
 {
   var calculator = new BonusCalculator();
-    
+
   var actual = calculator.Calculate(new Grade(2), new DateOnly(2026, 11, 14));
 
   Assert.Equal(
@@ -292,6 +292,7 @@ public void ReturnTwoItems_WhenGrade2And14Nov()
 }
 ```
 
+Тест падает.
 Пишем заглушку:
 
 ```cs
@@ -319,18 +320,19 @@ return new[] {
 public void ReturnSingleItem_WhenGrade2And15Nov()
 {
   var calculator = new BonusCalculator();
-    
+
   var actual = calculator.Calculate(new Grade(2), new DateOnly(2026, 11, 15));
 
   Assert.Equal(
-      new [] {
-          new Bonus(12, 2026, 3333.33m),
-      },
-      actual
+    new [] {
+      new Bonus(12, 2026, 3333.33m),
+    },
+    actual
   );
 }
 ```
 
+Тест падает.
 Вводим понятие «первый месяц платежа».
 
 ```cs
@@ -418,6 +420,8 @@ public void ReturnElevenItems_WhenGrade2AndJan15()
 
 Реализовали бизнес-логику по заветам TDD.
 Тесты зелёные, бизнес-логика протестирована.
+
 Тесты покрывают:
+
 * Границы 14/15
 * Сумму за полный год
