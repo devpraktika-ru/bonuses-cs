@@ -16,9 +16,7 @@ public class BonusCalculator
         var bonuses = new List<Bonus>();
 
         for (var month = firstMonth; month < 12; month++)
-        {
             bonuses.Add(new Bonus(month, date.Year, monthAmount));
-        }
 
         var partialAmount = Math.Round(yearAmount * monthCount / 12, 2, MidpointRounding.AwayFromZero);
         var lastAmount = partialAmount - monthAmount * (monthCount - 1);
