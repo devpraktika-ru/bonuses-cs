@@ -4,12 +4,12 @@ public class BonusCalculator
 {
     public Bonus[] Calculate(Grade grade, DateOnly date)
     {
-        var bonuses = new List<Bonus>();
         var yearAmount = GradeToAmount(grade);
-        var monthAmount = Math.Round(yearAmount/12, 2, MidpointRounding.AwayFromZero);
 
         if (date.Month == 12 && date.Day > 14)
             return new Bonus[0];
+
+        var monthAmount = Math.Round(yearAmount/12, 2, MidpointRounding.AwayFromZero);
 
         if (date.Month == 12)
             return new[] {

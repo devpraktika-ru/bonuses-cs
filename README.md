@@ -59,54 +59,6 @@ dotnet add Bonuses.Core.Tests reference Bonuses.Core
 Реализуем простые класс-обёртки:
 
 ```cs
-public sealed record Month
-{
-    private readonly int _value;
-
-    private Month(int value)
-    {
-        if (value < 1 || value > 12)
-            throw new ArgumentOutOfRangeException(nameof(value));
-
-        _value = value;
-    }
-
-    public static implicit operator Month(int value) => new(value);
-    public static implicit operator int(Month month) => month._value;
-}
-
-public sealed record Year
-{
-    private readonly int _value;
-
-    private Year(int value)
-    {
-        if (value < 2026 || value > 2040)
-            throw new ArgumentOutOfRangeException(nameof(value));
-
-        _value = value;
-    }
-
-    public static implicit operator Year(int value) => new(value);
-    public static implicit operator int(Year year) => year._value;
-}
-
-public sealed record Amount
-{
-    private readonly decimal _value;
-
-    private Amount(decimal value)
-    {
-        if (value <= 0 || value > 100000)
-            throw new ArgumentOutOfRangeException(nameof(value));
-
-        _value = value;
-    }
-
-    public static implicit operator Amount(decimal value) => new(value);
-    public static implicit operator decimal(Amount amount) => amount._value;
-}
-
 public sealed record Grade
 {
     private readonly int _value;
@@ -123,7 +75,7 @@ public sealed record Grade
     public static implicit operator int(Grade grade) => grade._value;
 }
 
-public record Bonus(Month Month, Year Year, Amount Amount);
+public record Bonus(int Month, int Year, int Amount);
 ```
 
 ### Заглушка
@@ -183,11 +135,11 @@ public void ReturnSingleItem_WhenGrade2And14Dec()
 {
     var bonusCalculator = new BonusCalculator();
     
-    var actual = bonusCalculator.Calculate(new Grade(2), new DateOnly(2026, 12, 15));
+    var actual = bonusCalculator.Calculate(new Grade(2), new DateOnly(2026, 12, 14));
 
     Assert.Equal(
         new [] {
-            new Bonus((Month)12, (Year)2026, (Amount)3333.33m),
+            new Bonus(12, 2026, 3333.33m),
         },
         actual
     );
@@ -202,7 +154,7 @@ if (date.Month == 12 && date.Day > 14)
     return new Bonus[0];
 
 return new[] {
-    new Bonus((Month)12, (Year)date.Year, (Amount)3333.33m),
+    new Bonus(12, date.Year, 3333.33m),
 };
 ```
 
@@ -221,7 +173,7 @@ public void ReturnSingleItem_WhenGrade5And14Dec()
 
     Assert.Equal(
         new [] {
-            new Bonus((Month)12, (Year)2026, (Amount)4166.67m),
+            new Bonus(12, 2026, 4166.67m),
         },
         actual
     );
@@ -254,16 +206,16 @@ public class GradeToAmountShould {
     {
         var calculator = new BonusCalculator();
 
-        Assert.Equal((Amount)40000m, calculator.GradeToAmount((Grade)1));
-        Assert.Equal((Amount)40000m, calculator.GradeToAmount((Grade)2));
-        Assert.Equal((Amount)40000m, calculator.GradeToAmount((Grade)3));
-        Assert.Equal((Amount)40000m, calculator.GradeToAmount((Grade)4));
-        Assert.Equal((Amount)50000m, calculator.GradeToAmount((Grade)5));
-        Assert.Equal((Amount)50000m, calculator.GradeToAmount((Grade)6));
-        Assert.Equal((Amount)50000m, calculator.GradeToAmount((Grade)7));
-        Assert.Equal((Amount)50000m, calculator.GradeToAmount((Grade)8));
-//        Assert.Equal((Amount)70000m, calculator.GradeToAmount((Grade)9));
-//        Assert.Equal((Amount)70000m, calculator.GradeToAmount((Grade)10));
+        Assert.Equal(40000m, calculator.GradeToAmount((Grade)1));
+        Assert.Equal(40000m, calculator.GradeToAmount((Grade)2));
+        Assert.Equal(40000m, calculator.GradeToAmount((Grade)3));
+        Assert.Equal(40000m, calculator.GradeToAmount((Grade)4));
+        Assert.Equal(50000m, calculator.GradeToAmount((Grade)5));
+        Assert.Equal(50000m, calculator.GradeToAmount((Grade)6));
+        Assert.Equal(50000m, calculator.GradeToAmount((Grade)7));
+        Assert.Equal(50000m, calculator.GradeToAmount((Grade)8));
+//        Assert.Equal(70000m, calculator.GradeToAmount((Grade)9));
+//        Assert.Equal(70000m, calculator.GradeToAmount((Grade)10));
     }
 }
 ```
@@ -272,7 +224,7 @@ public class GradeToAmountShould {
 Дописываем код:
 
 ```cs
-internal Amount GradeToAmount(Grade grade)
+internal decimal GradeToAmount(Grade grade)
 {
     if ((int)grade < 5)
         return 40000m;
@@ -297,7 +249,7 @@ internal Amount GradeToAmount(Grade grade)
       var monthAmount = Math.Round(((decimal)yearAmount)/12, 2, MidpointRounding.AwayFromZero);
 
       return new[] {
-          new Bonus((Month)12, (Year)date.Year, monthAmount),
+          new Bonus(12, date.Year, monthAmount),
       };
   }
 ```
@@ -314,8 +266,8 @@ public void ReturnTwoItems_WhenGrade2And14Nov()
 
     Assert.Equal(
         new [] {
-            new Bonus((Month)11, (Year)2026, (Amount)3333.33m),
-            new Bonus((Month)12, (Year)2026, (Amount)3333.34m),
+            new Bonus(11, 2026, 3333.33m),
+            new Bonus(12, 2026, 3333.34m),
         },
         actual
     );
