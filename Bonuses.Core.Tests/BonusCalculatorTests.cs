@@ -72,6 +72,31 @@ public class CalculateShould
             actual
         );
     }
+
+    [Theory]
+    [InlineData(2, 40000)]
+    [InlineData(5, 50000)]
+    [InlineData(9, 70000)]
+    public void ReturnTwelveItemsWithYearSum_WhenJan14(int grade, decimal expected)
+    {
+        var calculator = new BonusCalculator();
+
+        var actual = calculator.Calculate(new Grade(grade), new DateOnly(2026, 1, 14));
+
+        Assert.Equal(12, actual.Length);
+        Assert.Equal(expected, actual.Sum(x => x.Amount));
+    }
+
+    [Fact]
+    public void ReturnElevenItems_WhenGrade2AndJan15()
+    {
+        var calculator = new BonusCalculator();
+
+        var actual = calculator.Calculate(new Grade(2), new DateOnly(2026, 1, 15));
+
+        Assert.Equal(11, actual.Length);
+        Assert.Equal(2, actual[0].Month);
+    }
 }
 
 public class GradeToAmountShould {
